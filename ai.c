@@ -2,33 +2,39 @@
 
 int is_prime(int x)
 {
-    for (int i = 2; i < x; i++) {
-        if (x % i == 0) {
+    if (x < 2)
+        return 0;
+
+    for (int divisor = 2; divisor * divisor <= x; divisor++)
+    {
+        if (x % divisor == 0)
             return 0;
-        }
     }
+
     return 1;
 }
 
 int main(void)
 {
     int n;
-    int count = 0;
 
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1)
+        return 0;
 
-    if (n > 10000) {
-        printf("NG\n");
+    if (n > 10000)
+    {
+        puts("NG");
         return 0;
     }
 
-    for (int i = 1; i <= n; i++) {
-        if (is_prime(i)) {
-            count++;
-        }
+    int prime_count = 0;
+
+    for (int number = 1; number <= n; number++)
+    {
+        prime_count += is_prime(number);
     }
 
-    printf("%d\n", count);
+    printf("%d\n", prime_count);
 
     return 0;
 }
